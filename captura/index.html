@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Exclusivas Zé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* CONFIGURAÇÃO DO FUNDO (O padrão repetido) */
+            background-image: url('fundoze.jpg'); 
+            background-size: 400px; /* Tamanho do padrão pra repetir legal */
+            background-repeat: repeat; /* Repete a imagem */
+            background-color: #121212; /* Cor de fundo de segurança */
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+            padding-top: 4rem; /* Espaço extra pro topo */
+        }
+
+        /* Efeito de Overlay escuro para o texto do fundo não brigar com o card */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6); /* Escurece o fundo */
+            z-index: -1;
+        }
+
+        .card-container {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 26rem;
+            width: 100%;
+            position: relative; /* Para posicionar a imagem absoluta se precisar */
+        }
+
+        /* A Imagem de Destaque (Mão com Celular) */
+        .hero-image-container {
+            margin-top: -5rem; /* Puxa a imagem pra fora do card */
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image {
+            width: 160px; /* Tamanho controlado */
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 4px solid white; /* Borda branca pra destacar */
+            transform: rotate(-2deg); /* Charminho torto */
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-image:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .text-ze-red { color: #FF2E00; }
+        
+        /* Botão Vermelho (Ação Principal) */
+        .btn-ze {
+            background: linear-gradient(to bottom right, #FF2E00, #D92600);
+            box-shadow: 0 4px 15px rgba(255, 46, 0, 0.4);
+            transition: all 0.2s;
+        }
+        .btn-ze:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 46, 0, 0.6);
+        }
+
+        /* Botões do Quiz */
+        .quiz-option-btn {
+            background-color: #F3F4F6;
+            border: 2px solid transparent;
+            color: #1F2937;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .quiz-option-btn:hover {
+            background-color: #FFF1F2;
+            border-color: #FF2E00;
+            color: #FF2E00;
+        }
+
+        /* Barra de Progresso */
+        #progressBar {
+            background: linear-gradient(90deg, #FF2E00, #FF9100);
+            transition: width 0.4s ease-out;
+        }
+
+        /* Botão WhatsApp */
+        .whatsapp-btn-ze {
+            background: linear-gradient(to bottom right, #25D366, #128C7E);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+        .whatsapp-btn-ze:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container p-6 sm:p-8">
+
+        <div class="hero-image-container">
+            <img src="fundo.jpg" alt="App Zé Delivery" class="hero-image">
+        </div>
+
+        <div id="heroSection">
+            <h1 class="text-3xl font-extrabold text-center mb-3 leading-tight text-gray-900">
+                Bebida Gelada,<br>
+                <span class="text-ze-red">Preço de Custo?</span>
+            </h1>
+            <p class="text-base text-gray-600 text-center mb-6 leading-relaxed">
+                Temos cupons secretos e ofertas relâmpago rolando agora. Responda rápido e garanta seu acesso VIP!
+            </p>
+            <button id="startButton" class="w-full btn-ze text-white font-bold py-4 px-6 rounded-xl text-xl flex items-center justify-center gap-2">
+                QUERO DESCONTO 
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+            </button>
+            <p class="text-xs text-gray-400 text-center mt-4">🔒 Acesso seguro e verificado.</p>
+        </div>
+
+        <div id="quizSection" class="hidden">
+            <div class="flex justify-between text-xs font-bold text-gray-400 mb-1">
+                <span>Progresso</span>
+                <span id="progressText">30%</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
+                <div id="progressBar" class="h-3 rounded-full" style="width: 0%"></div>
+            </div>
+
+            <h2 id="questionText" class="text-xl font-bold text-gray-800 text-center mb-6 min-h-[60px] flex items-center justify-center">
+                Carregando...
+            </h2>
+
+            <div id="answerButtons" class="flex flex-col gap-3">
+                </div>
+        </div>
+
+        <div id="completionSection" class="hidden text-center pt-2">
+            <div class="mb-4 flex justify-center">
+                <div class="bg-green-100 p-3 rounded-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-10 h-10 text-green-600">
+                        <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
+            <h2 class="text-2xl font-extrabold text-gray-900 mb-2">VAGA APROVADA!</h2>
+            <p class="text-gray-600 mb-6">
+                Seu perfil foi selecionado para o grupo. As ofertas de hoje acabam em <span class="text-red-600 font-bold">5 minutos</span>.
+            </p>
+            
+            <a id="whatsappButton" href="#" target="_blank" class="w-full whatsapp-btn-ze text-white font-bold py-4 px-4 rounded-xl text-lg flex items-center justify-center gap-3 animate-pulse">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.06 21.94L7.32 20.55C8.77 21.33 10.38 21.78 12.04 21.78H12.05C17.5 21.78 21.95 17.33 21.95 11.87C21.95 9.17 20.8 6.72 18.89 4.81C16.98 2.9 14.53 1.75 12.03 1.75L12.04 2ZM10.02 6.13C10.23 6.13 10.43 6.13 10.61 6.13C10.81 6.14 11.02 6.15 11.21 6.63L11.53 7.5C11.66 7.88 11.91 8.32 11.91 8.32C11.92 8.32 11.85 8.52 11.77 8.68C11.69 8.84 11.6 8.97 11.51 9.08C11.43 9.19 11.34 9.29 11.25 9.37C11.14 9.47 11.02 9.58 11.12 9.79C11.22 10 11.45 10.42 11.72 10.74C12.21 11.29 12.79 11.93 13.54 12.5C13.79 12.7 14 12.8 14.18 12.92C14.38 13.06 14.53 13.06 14.66 12.9C14.81 12.75 15.11 12.38 15.11 12.38C15.3 12.18 15.54 12.13 15.76 12.2C15.98 12.27 17.13 12.85 17.13 12.85C17.41 12.99 17.6 13.08 17.65 13.2C17.7 13.32 17.7 13.8 17.5 14.28C17.3 14.76 16.6 15.21 16.18 15.26C15.76 15.31 15.29 15.38 12.83 14.24C9.76 12.83 7.82 9.77 7.7 9.61C7.58 9.45 6.73 8.3 6.73 8.3C6.42 7.8 6.48 7.42 6.6 7.11C6.71 6.8 6.94 6.54 7.17 6.33C7.4 6.12 7.63 5.96 7.91 5.9C8.2 5.84 8.5 5.8 8.81 5.89C9.13 5.97 9.75 6.13 10.02 6.13Z"></path>
+                </svg>
+                ENTRAR NO GRUPO
+            </a>
+        </div>
+        
+    </div>
+
+    <script>
+        // === CONFIGURAÇÕES ===
+        const whatsappLink = "https://chat.whatsapp.com/KaGMSPA9HrcG8FvPcJa7zl";
+        
+        const quizData = [
+            {
+                question: "Qual bebida não pode faltar no seu fim de semana?",
+                answers: ["Cerveja trincando", "Aquele Vinho", "Destilado", "Refrigerante"]
+            },
+            {
+                question: "O que você prefere na hora de pedir?",
+                answers: ["Frete Grátis", "Chegar Rápido", "Preço Baixo", "Cupons de Desconto"]
+            },
+            {
+                question: "Você já faz parte do Clube de Ofertas?",
+                answers: ["Ainda não", "Quero entrar!", "Já fiz parte", "Não conheço"]
+            }
+        ];
+
+        // === LÓGICA DO SISTEMA ===
+        const heroSection = document.getElementById('heroSection');
+        const quizSection = document.getElementById('quizSection');
+        const completionSection = document.getElementById('completionSection');
+        
+        const startButton = document.getElementById('startButton');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const questionText = document.getElementById('questionText');
+        const answerButtons = document.getElementById('answerButtons');
+        const whatsappButton = document.getElementById('whatsappButton');
+
+        let currentQuestionIndex = 0;
+        const totalQuestions = quizData.length;
+
+        startButton.addEventListener('click', startQuiz);
+        whatsappButton.href = whatsappLink;
+
+        function startQuiz() {
+            // Esconde Hero, Mostra Quiz
+            heroSection.style.display = 'none'; // Usando style display pra garantir
+            quizSection.classList.remove('hidden');
+            showQuestion(currentQuestionIndex);
+        }
+
+        function showQuestion(index) {
+            if (index >= totalQuestions) {
+                finishQuiz();
+                return;
+            }
+
+            // Atualiza Barra
+            const progress = ((index + 1) / totalQuestions) * 100; // Começa já com um pouco preenchido
+            progressBar.style.width = `${progress}%`;
+            progressText.innerText = `${Math.round(progress)}%`;
+
+            // Renderiza Pergunta
+            const question = quizData[index];
+            questionText.innerText = question.question;
+            answerButtons.innerHTML = '';
+
+            // Renderiza Botões com delayzinho pra ficar chique
+            question.answers.forEach((answer, i) => {
+                const button = document.createElement('button');
+                button.innerText = answer;
+                button.classList.add(
+                    'quiz-option-btn', 'p-4', 'rounded-xl', 'text-left', 
+                    'w-full', 'shadow-sm'
+                );
+                // Adiciona animação de entrada
+                button.style.opacity = '0';
+                button.style.animation = `fadeIn 0.3s ease forwards ${i * 0.1}s`;
+                
+                button.addEventListener('click', () => selectAnswer(button));
+                answerButtons.appendChild(button);
+            });
+        }
+
+        function selectAnswer(btn) {
+            // Feedback visual de clique
+            btn.style.backgroundColor = '#FF2E00';
+            btn.style.color = 'white';
+            btn.style.borderColor = '#FF2E00';
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }, 300); // Delay pra ver a cor do clique
+        }
+
+        function finishQuiz() {
+            quizSection.classList.add('hidden');
+            completionSection.classList.remove('hidden');
+        }
+    </script>
+    
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+</body>
+</html>
